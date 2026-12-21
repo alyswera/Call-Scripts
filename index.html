@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة مكالمات الرعاية والمبيعات | 51Talk Copilot v9</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-nav: #0f172a;
+            --dark-blue: #1e293b;
+            --teal: #0d9488;
+            --teal-light: #f0fdfa;
+            --teal-border: #99f6e4;
+            --blue: #0284c7;
+            --indigo: #4f46e5;
+            --rose: #be123c;
+            --rose-light: #fff1f2;
+            --rose-border: #fecdd3;
+            --green: #15803d;
+            --green-bg: #f0fdf4;
+            --green-border: #86efac;
+            --red: #b91c1c;
+            --red-bg: #fef2f2;
+            --red-border: #fca5a5;
+            --gray-700: #334155;
+            --gray-600: #475569;
+            --gray-200: #e2e8f0;
+            --gray-100: #f1f5f9;
+            --gray-50: #f8fafc;
+            --white: #ffffff;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--gray-700);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Top Sticky Navigation Bar */
+        .top-navbar {
+            background: var(--dark-nav);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* Home Button on the Right (RTL) */
+        .btn-nav-home {
+            background: #ffffff;
+            color: var(--dark-nav);
+            border: none;
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-nav-home:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+
+        /* Round Stage Buttons Group */
+        .nav-tabs-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-tabs-group::-webkit-scrollbar { display: none; }
+
+        .nav-tab-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #cbd5e1;
+            padding: 7px 15px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+        .nav-tab-btn.active {
+            background: var(--teal);
+            color: #ffffff;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1320px;
+            margin: 1.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        /* Views Visibility */
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= HOME VIEW (Direct 4 Cards Grid) ================= */
+        .home-title-strip {
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .home-title-strip h2 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--dark-nav);
+        }
+        .home-title-strip p {
+            font-size: 0.88rem;
+            color: var(--gray-600);
+        }
+
+        .rounds-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+        @media (max-width: 1100px) {
+            .rounds-cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .rounds-cards-grid { grid-template-columns: 1fr; }
+        }
+
+        .round-box-card {
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: all 0.22s ease;
+        }
+        .round-box-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            border-color: #cbd5e1;
+        }
+
+        .card-stage-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .pill-service {
+            background: var(--teal-light);
+            color: var(--teal);
+            border: 1px solid var(--teal-border);
+        }
+        .pill-sales {
+            background: var(--rose-light);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+        }
+
+        .round-card-title {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: var(--dark-nav);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .round-card-desc {
+            font-size: 0.83rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            min-height: 58px;
+        }
+
+        .round-card-btn {
+            background: #f1f5f9;
+            color: var(--dark-nav);
+            border: 1px solid var(--gray-200);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .round-box-card:hover .round-card-btn {
+            background: var(--dark-nav);
+            color: #ffffff;
+            border-color: var(--dark-nav);
+        }
+
+        /* ================= ROUND SCRIPT & COPILOT VIEWS ================= */
+        .round-toolbar {
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1.25rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .mic-status-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+        .pulse-dot.active {
+            background: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25);
+            animation: pulseAnim 1.4s infinite;
+        }
+        @keyframes pulseAnim {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .toolbar-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mic {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .btn-mic.recording { background: #dc2626; }
+
+        .btn-eval-popup {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-eval-popup:hover { transform: translateY(-1px); }
+
+        .btn-reset {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid var(--gray-200);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* 2-Column Teleprompter Layout */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 1.25rem;
+        }
+        @media (max-width: 950px) {
+            .workspace-grid { grid-template-columns: 1fr; }
+        }
+
+        .script-card {
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-right: 4px solid var(--teal);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .script-card.r2-tone { border-right-color: var(--blue); }
+        .script-card.r3-tone { border-right-color: var(--indigo); }
+        .script-card.r4-tone { border-right-color: var(--rose); }
+
+        .script-title {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--dark-nav);
+            margin-bottom: 6px;
+        }
+
+        .script-text {
+            font-size: 0.96rem;
+            line-height: 1.95;
+            color: #1e293b;
+        }
+
+        .hl-tag { background: #fef08a; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+        .hl-ok { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+        .hl-warn { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+
+        /* Checklist Panel */
+        .tracker-panel {
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            position: sticky;
+            top: 70px;
+            max-height: calc(100vh - 90px);
+            overflow-y: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 12px;
+        }
+
+        .badge-counter {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .track-item {
+            border: 1px solid var(--red-border);
+            background: var(--red-bg);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .track-item.covered {
+            border-color: var(--green-border);
+            background: var(--green-bg);
+        }
+
+        .track-item-content h4 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--red);
+            margin-bottom: 2px;
+        }
+        .track-item.covered .track-item-content h4 {
+            color: var(--green);
+        }
+        .track-item-content p {
+            font-size: 0.77rem;
+            color: var(--gray-600);
+            line-height: 1.4;
+        }
+
+        .live-transcript-box {
+            background: var(--dark-nav);
+            color: #f8fafc;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 14px;
+            font-size: 0.82rem;
+            min-height: 60px;
+            max-height: 100px;
+            overflow-y: auto;
+            border: 1px solid #334155;
+            line-height: 1.5;
+        }
+        .live-transcript-box span.heard { color: #38bdf8; font-weight: 600; }
+
+        /* ================= POPUP MODAL EVALUATION ================= */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease-out; }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            max-width: 760px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--gray-200);
+        }
+
+        .modal-header {
+            padding: 1.15rem 1.4rem;
+            background: var(--dark-nav);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 { font-size: 1.15rem; font-weight: 900; }
+        .btn-modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 1.4rem;
+            font-size: 0.92rem;
+        }
+
+        .score-pill-banner {
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+        .score-pill-banner.good { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+        .score-pill-banner.med { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+        .score-pill-banner.low { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+        .score-number { font-size: 1.8rem; font-weight: 900; line-height: 1; }
+
+        .eval-bullet {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .eval-bullet.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+        .eval-bullet.missed { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+        .eval-bullet.advice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+
+        .modal-footer {
+            padding: 1rem 1.4rem;
+            background: #f8fafc;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= FIXED TOP NAVBAR ================= -->
+    <header class="top-navbar">
+        <div class="navbar-content">
+            
+            <!-- Home button right -->
+            <button class="btn-nav-home" id="nav-btn-home" onclick="showTab('view-home')">
+                <span>🏠</span> <span>الرئيسية</span>
+            </button>
+
+            <!-- Navigation Tabs (Rounds) -->
+            <div class="nav-tabs-group">
+                <button class="nav-tab-btn" id="nav-btn-r1" onclick="showTab('view-r1')">
+                    Round 1 (المايك الذكي والسياسات)
+                </button>
+                <button class="nav-tab-btn" id="nav-btn-r2" onclick="showTab('view-r2')">
+                    Round 2 (بعد الحصة 1)
+                </button>
+                <button class="nav-tab-btn" id="nav-btn-r3" onclick="showTab('view-r3')">
+                    Round 3 (تقييم وحدة 1)
+                </button>
+                <button class="nav-tab-btn" id="nav-btn-r4" onclick="showTab('view-r4')">
+                    Round 4 (سيلز بعد وحدة 2)
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="main-container">
+
+        <!-- ================= HOME VIEW (Direct 4 Cards Grid) ================= -->
+        <section class="page-view active" id="view-home">
+            
+            <div class="home-title-strip">
+                <div>
+                    <h2>منظومة مكالمات الرعاية والمبيعات</h2>
+                    <p>اختر الجولة المطلوبة للدخول الفوري للاسكربت والتقييم الذكي</p>
+                </div>
+            </div>
+
+            <div class="rounds-cards-grid">
+                
+                <!-- Card 1 -->
+                <div class="round-box-card">
+                    <div>
+                        <span class="card-stage-pill pill-service">Month 0 | ترحيب وتأسيس</span>
+                        <h3 class="round-card-title">Round 1: مكالمة البداية والسياسات</h3>
+                        <p class="round-card-desc">تأكيد الرسوم والباقة، جدول الحضور، سياسة استهلاك الـ 12 حصة، معلمين شرق آسيا وأوروبا، والتحضير والواجب.</p>
+                    </div>
+                    <button class="round-card-btn" onclick="showTab('view-r1')">
+                        <span>فتح Round 1 والتقييم</span> <span>←</span>
+                    </button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="round-box-card">
+                    <div>
+                        <span class="card-stage-pill pill-service">Month 0/1 | بعد الحصة 1</span>
+                        <h3 class="round-card-title">Round 2: انطباع أول حصة وخريطة الوحدات</h3>
+                        <p class="round-card-desc">استطلاع تفاعل الطفل وكسر الخجل، ملاءمة المعلمة، التحضير والواجب، وهيكل المنهج (18 وحدة × 8 حصص) ومراعاة EOS.</p>
+                    </div>
+                    <button class="round-card-btn" onclick="showTab('view-r2')">
+                        <span>فتح Round 2 والتقييم</span> <span>←</span>
+                    </button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="round-box-card">
+                    <div>
+                        <span class="card-stage-pill pill-service">Month 1 | الحصة 8</span>
+                        <h3 class="round-card-title">Round 3: تقييم الوحدة الأولى</h3>
+                        <p class="round-card-desc">التهنئة بإتمام أول 8 حصص متتالية، مسار فتح اختبار تقييم الوحدة في التطبيق (CEJ)، أو المتابعة لطلاب EOS.</p>
+                    </div>
+                    <button class="round-card-btn" onclick="showTab('view-r3')">
+                        <span>فتح Round 3 والتقييم</span> <span>←</span>
+                    </button>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="round-box-card">
+                    <div>
+                        <span class="card-stage-pill pill-sales">Month +2 | الحصة 16</span>
+                        <h3 class="round-card-title">Round 4: التحول البيعي والتجديد المبكر</h3>
+                        <p class="round-card-desc">مراجعة التطور الملموس بعد 16 حصة، جسر تفادي فجوة الانقطاع (Learning Gap)، وطرح باقة التجديد بخصم الولاء وتقسيط تمارا.</p>
+                    </div>
+                    <button class="round-card-btn" onclick="showTab('view-r4')">
+                        <span>فتح Round 4 والتقييم</span> <span>←</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= ROUND 1 VIEW ================= -->
+        <section class="page-view" id="view-r1">
+            <div class="round-toolbar">
+                <div class="mic-status-box">
+                    <div class="pulse-dot" id="pulse-r1"></div>
+                    <div>
+                        <strong style="font-size:0.92rem; color:var(--dark-nav);" id="status-r1">المساعد الصوتي لـ Round 1</strong>
+                        <div style="font-size:0.75rem; color:var(--gray-600);">تحدث بالمايك أو انقر يدوياً على البنود للتقييم</div>
+                    </div>
+                </div>
+
+                <div class="toolbar-btns">
+                    <button class="btn-mic" id="mic-btn-r1" onclick="toggleMic('r1')">
+                        <span>🎙️</span> <span>تشغيل المايك</span>
+                    </button>
+                    <button class="btn-eval-popup" onclick="showEvalModal('r1')">
+                        <span>📊</span> <span>تقييم المكالمة</span>
+                    </button>
+                    <button class="btn-reset" onclick="resetRound('r1')">إعادة ضبط 🔄</button>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <div>
+                    <!-- Script step 1: Warm opening with minimal formalities -->
+                    <div class="script-card">
+                        <div class="script-title">1. الترحيب وتأكيد تفاصيل الباقة والخصم</div>
+                        <div class="script-text">
+                            "<strong>السلام عليكم يا (أبو / أم [اسم الطفل])</strong>.. معاك [اسمك] المشرف التعليمي من منصة 51Talk، حياك الله!<br>
+                            بتواصل معاك بخصوص تسجيل [اسم الطفل/الطفلة] معانا، مبارك علينا التسجيل.<br><br>
+                            حابب في البداية أأكد معاك تفاصيل الخطة الدراسية اللي اشتركتوا فيها:<br>
+                            الباقة <span class="hl-tag">سعرها الأصلي الرسمي</span> [مثلاً: 4,500 ريال]، واستفدتوا <span class="hl-ok">بخصم مسدد</span> بنسبة [30%]، وسددتوا مبلغ <span class="hl-tag">[3,150 ريال]</span> بإجمالي <span class="hl-tag">[96 أو 144 حصة]</span>."
+                        </div>
+                    </div>
+
+                    <div class="script-card">
+                        <div class="script-title">2. بروفايل الطفل وسؤال المفاضلة (الاستفادة أم المدة)</div>
+                        <div class="script-text">
+                            "عشان نضمن أقصى إستفادة بالنسبة لـ [اسم الطفل/الطفلة]، حابب أتطمن على كام نقطة بسيطة يا (أبو / أم [اسم الطفل]):<br>
+                            عمره كام سنة؟ وفي أي صف دراسي؟ وهل سبق ودرس في معاهد أو تأسيس خارجي ولا معتمد على المدرسة؟<br><br>
+                            ويهمني أسألك سؤال أساسي في خطتنا:<br>
+                            <strong>هل يهمك <span class="hl-tag">المدة</span> اللي هيخلص فيها الباقة، ولا الأهم هو <span class="hl-ok">الاستفادة</span> والتمكن اللغوي الفعلي؟</strong><br>
+                            <em>(بعد إجابة العميل: الاستفادة طبعاً)</em> تمام، بالضبط.. وده يخليني أوضح النظام اللي بنمشي عليه عشان نضمن أعلى استفادة."
+                        </div>
+                    </div>
+
+                    <div class="script-card">
+                        <div class="script-title">3. وتيرة الحضور (شبه الجدول المدرسي) والاتفاق على الأيام</div>
+                        <div class="script-text">
+                            "إحنا في 51Talk ماشيين بنظام أشبه بالجدول المدرسي يا (أبو / أم [اسم الطفل]):<br>
+                            وقت الإجازات الطلاب بيكونوا فاضيين فبيحضروا يومياً.. لكن دلوقتي مع الدوامات، <span class="hl-ok">الوتيرة الأفضل هي 5 أيام في الأسبوع</span> (أو 4 أيام حسب ظروفكم) ويكون معاه أيام راحة مناسبة ليكم.<br><br>
+                            وبالنسبة لسياسة الحضور الشهرية:<br>
+                            الحد الأدنى المطلوب هو 3 حصص أسبوعياً، يعني <span class="hl-warn">12 حصة دراسية في الشهر</span> كحد أدنى.<br>
+                            ونظام المنصة لو الطالب حضر أقل من الـ 12 حصة، بيتخصم منه فرق الحصص اللي محضرهاش تلقائياً في نهاية الشهر.. يعني لو حضر 11 بيتخصم حصة فرق، لو 10 بيتخصم حصتين، وده معمول عشان نحمي تقدم [اسم الطفل/الطفلة] وما يحصلش أي تراكم للحصص."
+                        </div>
+                    </div>
+
+                    <!-- NEW: Policy on Teacher Nationalities framed positively -->
+                    <div class="script-card">
+                        <div class="script-title">4. سياسة المعلمين (معلمي شرق آسيا وأوروبا واستهلاك الحصص)</div>
+                        <div class="script-text">
+                            "وبالنسبة للمعلمين، إحنا متاح عندنا معلمين من جنسيات مختلفة زي <span class="hl-ok">شرق آسيا وأوروبا</span>:<br>
+                            معلمين شرق آسيا استهلاك الحصة بيكون <span class="hl-tag">حصة بحصة عادية</span> من الرصيد، بينما المعلم من أوروبا أو الجنسيات التانية الحصة بتخصم من <span class="hl-warn">3 إلى 5 حصص</span>.<br><br>
+                            وإحنا دايماً في مرحلة البداية والتأسيس <span class="hl-ok">بنرشح معلمين شرق آسيا</span> لأن عندهم صبر كبير جداً في الشرح، طريقتهم تفاعلية ومرحة مع الأطفال، ونطقهم ومخارج ألفاظهم واضحة وسهلة جداً على الطفل يستوعبها ويكسر رهبة التحدث بالإنجليزية في الأول بدون أي توتر أو ضغط."
+                        </div>
+                    </div>
+
+                    <div class="script-card">
+                        <div class="script-title">5. التحضير والواجب ونظام المراجعة بالحصة 8</div>
+                        <div class="script-text">
+                            "كمان عندنا خطوات أساسية قبل وبعد الدرس بتسهل على [اسم الطفل/الطفلة] الاستيعاب:<br>
+                            🔹 <strong><span class="hl-tag">المعاينة والتحضير</span>:</strong> قبل ميعاد الحصة بـ 5 دقايق بيفتح التطبيق يسمع الكلمات بنطق الذكاء الاصطناعي، فيدخل فاهم ومستعد.<br>
+                            🔹 <strong><span class="hl-tag">الواجب</span>:</strong> بعد الحصة مباشرة بيحل الواجب على التطبيق عشان نأكد على المعلومة ونثبتها وما تتنسيش.<br>
+                            🔹 <strong><span class="hl-ok">المراجعة بالحصة 8</span>:</strong> بعد كل 7 حصص، الحصة رقم 8 بتكون مراجعة شاملة ومكثفة على الوحدة كاملة، وده بيربط المعلومات ببعضها وبيريحكم من أي مجهود مراجعة في البيت."
+                        </div>
+                    </div>
+
+                    <div class="script-card">
+                        <div class="script-title">6. تثبيت الموعد وسياسة الإلغاء ورسالة الواتساب</div>
+                        <div class="script-text">
+                            "بنثبت موعد يومي مريح ليكم ومعلمات صبورات يشجعوه دايماً.<br>
+                            📌 <strong>سياسة الإلغاء:</strong> لو حصل أي ظرف طارئ، تقدر تلغي الحصة قبل موعدها <span class="hl-warn">بساعة ونص على الأقل</span> من التطبيق، والحصة بترجع لرصيدكم ونقدر نعوضها.<br><br>
+                            أنا بعت لك <span class="hl-tag">رسالة واتساب</span> دلوقتي فيها رقمي وصورة السياسات.. سجل رقمي ولو احتجت أي تعديل في الجدول أو عندك أي استفسار أنا معاك في أي وقت يا (أبو / أم [اسم الطفل])!"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Checklist Sidebar -->
+                <div>
+                    <div class="tracker-panel">
+                        <div class="tracker-header">
+                            <div>
+                                <strong style="font-size:0.92rem; color:var(--dark-nav);">محاور Round 1</strong>
+                                <div style="font-size:0.75rem; color:var(--gray-600);">(انقر لتعديل البند يدوياً)</div>
+                            </div>
+                            <span class="badge-counter" id="badge-r1">0 / 7 مكتمل</span>
+                        </div>
+
+                        <div id="items-box-r1"></div>
+
+                        <div style="margin-top:14px;">
+                            <strong style="font-size:0.78rem; color:var(--gray-700);">الكلام المسموع من المايك الآن:</strong>
+                            <div class="live-transcript-box" id="transcript-r1">اضغط "تشغيل المايك" أو قيّم المكالمة مباشرة...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 2 VIEW ================= -->
+        <section class="page-view" id="view-r2">
+            <div class="round-toolbar">
+                <div class="mic-status-box">
+                    <div class="pulse-dot" id="pulse-r2"></div>
+                    <div>
+                        <strong style="font-size:0.92rem; color:var(--dark-nav);" id="status-r2">المساعد الصوتي لـ Round 2</strong>
+                        <div style="font-size:0.75rem; color:var(--gray-600);">تفاعل الحصة الأولى والواجب وهيكل المنهج</div>
+                    </div>
+                </div>
+
+                <div class="toolbar-btns">
+                    <button class="btn-mic" id="mic-btn-r2" onclick="toggleMic('r2')">
+                        <span>🎙️</span> <span>تشغيل المايك</span>
+                    </button>
+                    <button class="btn-eval-popup" onclick="showEvalModal('r2')">
+                        <span>📊</span> <span>تقييم المكالمة</span>
+                    </button>
+                    <button class="btn-reset" onclick="resetRound('r2')">إعادة ضبط 🔄</button>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <div>
+                    <div class="script-card r2-tone">
+                        <div class="script-title">1. استطلاع رأي الحصة الأولى وتفاعل الطفل</div>
+                        <div class="script-text">
+                            "<strong>السلام عليكم يا (أبو / أم [اسم الطفل])</strong>.. معاك [اسمك] من 51Talk.<br>
+                            حبيت أبارك لكم على خوض [اسم الطفل/الطفلة] أول حصة دراسية معانا! 🎉<br><br>
+                            طمني، إزاي كان تفاعله مع المعلمة؟ هل حسيت إنه كسر حاجز الخجل وكان مبسوط؟<br>
+                            والأهم: هل مستوى الدرس وأسلوب المعلمة كان متناسب مع قدراته ومستواه الحالي؟"
+                        </div>
+                    </div>
+
+                    <div class="script-card r2-tone">
+                        <div class="script-title">2. تعزيز روتين التحضير والواجب</div>
+                        <div class="script-text">
+                            "ممتاز جداً يا (أبو / أم [اسم الطفل])! وحابب أأكد معاك على سر نجاح التجربة اللي اتفقنا عليه:<br>
+                            • <span class="hl-ok">التحضير:</span> الـ 5 دقايق قبل الحصة بيأخد فكرة عن الدرس عشان يدخل واثق ومشارك.<br>
+                            • <span class="hl-ok">الواجب:</span> خطوة أساسية بعد الحصة عشان نأكد على المعلومة ونثبتها.<br>
+                            هل قدر يحل واجب الحصة الأولى على التطبيق بسهولة؟"
+                        </div>
+                    </div>
+
+                    <div class="script-card r2-tone">
+                        <div class="script-title">3. توضيح هيكل المنهج (18 وحدة × 8 حصص) ومراعاة EOS</div>
+                        <div class="script-text">
+                            "عشان تكون الخريطة واضحة لك في رحلة [اسم الطفل/الطفلة]:<br>
+                            🔹 <strong>المستوى الكامل</strong> بيتكون من <strong>18 وحدة (Units)</strong>.<br>
+                            🔹 <strong>كل وحدة</strong> بتشمل <strong>8 حصص دراسية</strong> مركزة.<br>
+                            🔹 <em>(لمنهج CEJ فقط):</em> بعد إتمام الـ 8 حصص لكل وحدة، بينزل له اختبار تقييمي تفاعلي على التطبيق لقياس تمكنه.<br>
+                            🔹 <em>(تنبيه للمشرف):</em> إذا كان حسابه على منهج EOS الجديد، لا تذكر له كلمة اختبار وحدة نهائياً وركّز على التقييم المستمر مع المعلم."
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="tracker-panel">
+                        <div class="tracker-header">
+                            <div>
+                                <strong style="font-size:0.92rem; color:var(--dark-nav);">محاور Round 2</strong>
+                                <div style="font-size:0.75rem; color:var(--gray-600);">(انقر لتعديل البند يدوياً)</div>
+                            </div>
+                            <span class="badge-counter" id="badge-r2">0 / 5 مكتمل</span>
+                        </div>
+
+                        <div id="items-box-r2"></div>
+
+                        <div style="margin-top:14px;">
+                            <strong style="font-size:0.78rem; color:var(--gray-700);">الكلام المسموع من المايك:</strong>
+                            <div class="live-transcript-box" id="transcript-r2">اضغط "تشغيل المايك" أو قيّم المكالمة مباشرة...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 3 VIEW ================= -->
+        <section class="page-view" id="view-r3">
+            <div class="round-toolbar">
+                <div class="mic-status-box">
+                    <div class="pulse-dot" id="pulse-r3"></div>
+                    <div>
+                        <strong style="font-size:0.92rem; color:var(--dark-nav);" id="status-r3">المساعد الصوتي لـ Round 3</strong>
+                        <div style="font-size:0.75rem; color:var(--gray-600);">إتمام الوحدة الأولى واختبار التقييم</div>
+                    </div>
+                </div>
+
+                <div class="toolbar-btns">
+                    <button class="btn-mic" id="mic-btn-r3" onclick="toggleMic('r3')">
+                        <span>🎙️</span> <span>تشغيل المايك</span>
+                    </button>
+                    <button class="btn-eval-popup" onclick="showEvalModal('r3')">
+                        <span>📊</span> <span>تقييم المكالمة</span>
+                    </button>
+                    <button class="btn-reset" onclick="resetRound('r3')">إعادة ضبط 🔄</button>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <div>
+                    <div class="script-card r3-tone">
+                        <div class="script-title">1. التهنئة بإتمام الوحدة الأولى (8 حصص متتالية)</div>
+                        <div class="script-text">
+                            "<strong>مساء الخير يا (أبو / أم [اسم الطفل])</strong>.. معاك [اسمك] من 51Talk.<br>
+                            بتصل بيك النهاردة أبارك لكم على إتمام أول محطة رئيسية: [اسم الطفل/الطفلة] خلص بنجاح <span class="hl-ok">الوحدة الأولى كاملة (8 حصص متتالية)</span>! 🎓<br><br>
+                            التزامكم بالجدول والوتيرة هو سر هذا التطور، وشايفين في تقارير المعلمين جرأة وثقة واضحة في نطق الكلمات والمشاركة."
+                        </div>
+                    </div>
+
+                    <div class="script-card r3-tone">
+                        <div class="script-title">2. مسار فتح الاختبار بالتطبيق (لمنهج CEJ)</div>
+                        <div class="script-text">
+                            "حالياً نزل لـ [اسم الطفل/الطفلة] <span class="hl-ok">اختبار تقييم الوحدة الأولى</span> على التطبيق.<br><br>
+                            📱 <strong>مسار فتح الاختبار:</strong><br>
+                            1️⃣ اضغط على أيقونة <strong>(حسابي)</strong> أسفل الشاشة.<br>
+                            2️⃣ اختار <strong>(مركز التقييم)</strong>.<br>
+                            3️⃣ اختار <strong>(النسخة الإنجليزية الكلاسيكية)</strong>.<br>
+                            4️⃣ هيظهر لك فوراً <strong>(اختبار الوحدة الأولى)</strong>.<br><br>
+                            والاختبار تقييم تفاعلي لطيف عشان نقيس تمكنه ونعزز نقاط القوة في الوحدة الثانية إن شاء الله!"
+                        </div>
+                    </div>
+
+                    <div class="script-card r3-tone">
+                        <div class="script-title">3. المتابعة لطلاب منهج EOS والاستمرار في الوحدة 2</div>
+                        <div class="script-text">
+                            "<em>(إذا كان حسابه EOS):</em> راجعنا تقارير الحصص الـ 8، والحمد لله مستواه متقدم ومستعد للوحدة الثانية.<br>
+                            طمني يا (أبو / أم [اسم الطفل]) هل بدأت تلاحظ في البيت إنه بيردد جمل أو كلمات إنجليزية بعفوية؟<br>
+                            ونأكد على استمرارنا بنفس الوتيرة لدخول الوحدة الثانية مباشرة دون أي تباطؤ."
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="tracker-panel">
+                        <div class="tracker-header">
+                            <div>
+                                <strong style="font-size:0.92rem; color:var(--dark-nav);">محاور Round 3</strong>
+                                <div style="font-size:0.75rem; color:var(--gray-600);">(انقر لتعديل البند يدوياً)</div>
+                            </div>
+                            <span class="badge-counter" id="badge-r3">0 / 4 مكتمل</span>
+                        </div>
+
+                        <div id="items-box-r3"></div>
+
+                        <div style="margin-top:14px;">
+                            <strong style="font-size:0.78rem; color:var(--gray-700);">الكلام المسموع من المايك:</strong>
+                            <div class="live-transcript-box" id="transcript-r3">اضغط "تشغيل المايك" أو قيّم المكالمة مباشرة...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROUND 4 VIEW ================= -->
+        <section class="page-view" id="view-r4">
+            <div class="round-toolbar">
+                <div class="mic-status-box">
+                    <div class="pulse-dot" id="pulse-r4"></div>
+                    <div>
+                        <strong style="font-size:0.92rem; color:var(--dark-nav);" id="status-r4">المساعد الصوتي لـ Round 4 (المبيعات)</strong>
+                        <div style="font-size:0.75rem; color:var(--gray-600);">التحول البيعي والتجديد المبكر وتسهيلات التقسيط</div>
+                    </div>
+                </div>
+
+                <div class="toolbar-btns">
+                    <button class="btn-mic" id="mic-btn-r4" onclick="toggleMic('r4')">
+                        <span>🎙️</span> <span>تشغيل المايك</span>
+                    </button>
+                    <button class="btn-eval-popup" onclick="showEvalModal('r4')">
+                        <span>📊</span> <span>تقييم المكالمة</span>
+                    </button>
+                    <button class="btn-reset" onclick="resetRound('r4')">إعادة ضبط 🔄</button>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <div>
+                    <div class="script-card r4-tone">
+                        <div class="script-title">1. مراجعة الإنجاز والفرق الشاسع بين الحصة 1 و 16 (Proof of Value)</div>
+                        <div class="script-text">
+                            "<strong>أهلاً يا (أبو / أم [اسم الطفل])</strong>.. معاك [اسمك] مستشارك التعليمي من 51Talk.<br>
+                            بتصل بيك بمناسبة إنجاز كبير ومحطة مميزة: [اسم الطفل/الطفلة] أتم بنجاح <span class="hl-ok">الوحدة الثانية كاملة بإجمالي 16 حصة دراسية منتظمة</span>! 🌟<br><br>
+                            لو نرجع بالذاكرة للحصة الأولى والنهاردة، شايفين فرق ضخم جداً في طلاقته وجرأته في التحدث ونطق الكلمات، وتقارير المعلمين ممتازة.<br>
+                            أكيد لمستوا التطور ده معاه في البيت ومع أصحابه، صح يا (أبو / أم [اسم الطفل])؟"
+                        </div>
+                    </div>
+
+                    <div class="script-card r4-tone">
+                        <div class="script-title">2. جسر المبيعات وتفادي انقطاع التعلم (The Sales Bridge)</div>
+                        <div class="script-text">
+                            "زي ما اتفقنا في أول مكالمة إن الأهم هو <strong>أقصى استفادة والطلاقة الكاملة</strong>.<br>
+                            أكبر فخ بيواجه الطلاب في اكتساب اللغة هو الانقطاع المفاجئ لما الحصص تنتهي (Learning Gap)، فبيرجع جزء كبير من مستواه يتراجع.<br><br>
+                            عشان كده، وسياستنا مع أولياء الأمور الملتزمين اللي حققوا نتائج ملموسة زيكم في أول وحدتين، بنوفر فرصة <strong>تأمين المسار التعليمي وتثبيت الباقة التالية</strong> بعروض خصم الولاء المسبق (Early Loyalty Promotion)."
+                        </div>
+                    </div>
+
+                    <div class="script-card r4-tone">
+                        <div class="script-title">3. تقديم العرض البيعي وتسهيلات التقسيط</div>
+                        <div class="script-text">
+                            "حالياً مع وصوله لنهاية الوحدة الثانية، متاح لكم عرض التجديد الحصري:<br>
+                            🎁 <strong>مزايا التجديد الآن:</strong><br>
+                            • إضافة باقة إضافية بخصم ولاء حصري يصل لـ <span class="hl-ok">[مثلاً: 35% إلى 40%]</span>، وده بيوفر سعر حصة منخفض جداً.<br>
+                            • تثبيت هذا السعر المخفض في حساب [اسم الطفل/الطفلة] وتجنب أي زيادات سعرية قادمة.<br>
+                            • تفعيل التقسيط الميسر بدون أي فوائد (عبر تمارا Tamara أو تابي Tabby) لتوزيع الرسوم شهرياً.<br><br>
+                            حابب نثبت مع بعض مقعد [اسم الطفل/الطفلة] ونفعل عرض الولاء لحسابه النهاردة؟"
+                        </div>
+                    </div>
+
+                    <div class="script-card r4-tone">
+                        <div class="script-title">4. معالجة اعتراض "لسه باقي معايا حصص في الباقة!"</div>
+                        <div class="script-text">
+                            <strong>الرد المقنع والمحترف:</strong><br>
+                            "بالضبط يا (أبو / أم [اسم الطفل])، وأنا مبسوط جداً إن لسه معاه رصيد! الفكرة إن الحصص الجديدة <strong>بتتضاف فورياً فوق الرصيد الحالي</strong> مع تمديد كامل لفترة الصلاحية.<br>
+                            الميزة الأساسية إنكم بتستفيدوا من خصم مرحلة Month +2 وتثبتوا سعر الحصة الحالي؛ لأن الأسعار في الفترات القادمة بتكون أعلى، والأهم إننا بنضمن استمرار نفس المعلمين المفضلين لـ [اسم الطفل/الطفلة] بدون أي فجوة زمنية."
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="tracker-panel">
+                        <div class="tracker-header">
+                            <div>
+                                <strong style="font-size:0.92rem; color:var(--dark-nav);">محاور Round 4</strong>
+                                <div style="font-size:0.75rem; color:var(--gray-600);">(انقر لتعديل البند يدوياً)</div>
+                            </div>
+                            <span class="badge-counter" id="badge-r4">0 / 5 مكتمل</span>
+                        </div>
+
+                        <div id="items-box-r4"></div>
+
+                        <div style="margin-top:14px;">
+                            <strong style="font-size:0.78rem; color:var(--gray-700);">الكلام المسموع من المايك:</strong>
+                            <div class="live-transcript-box" id="transcript-r4">اضغط "تشغيل المايك" أو قيّم المكالمة مباشرة...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= EVALUATION POPUP MODAL ================= -->
+    <div class="modal-backdrop" id="evalModalBackdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-round-title">تقرير تقييم المكالمة</h3>
+                <button class="btn-modal-close" onclick="closeEvalModal()">✕</button>
+            </div>
+
+            <div class="modal-body" id="modal-body-content">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-eval-popup" onclick="copyReportText()">📋 نسخ تقرير التقييم</button>
+                <button class="btn-reset" onclick="closeEvalModal()">إغلاق النافذة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        const allRounds = {
+            r1: {
+                title: "Round 1: مكالمة البداية والسياسات",
+                items: [
+                    { id: 'r1_1', title: 'تأكيد الرسوم والخصم أو عدد الحصص', desc: 'توضيح السعر الأصلي، أو الخصم الممنوح، أو المبلغ المسدد، أو عدد الحصص', keywords: ['سعر', 'فلوس', 'مبلغ', 'دفع', 'سدد', 'سددتي', 'سددت', 'خصم', 'تخفيض', 'عرض', 'ريال', 'باقه', 'باكدج', 'قسط', 'تقسيط', 'حصه', 'حصص', '96', '144'], covered: false },
+                    { id: 'r1_2', title: 'سؤال الاستفادة مقابل مدة إنهاء الباقة', desc: 'سؤال ولي الأمر: يهمه الاستفادة والتمكن اللغوي، ولا وقت إنهاء الباقة', keywords: ['استفاد', 'استفاده', 'فايده', 'فائده', 'مده', 'وقت', 'تخلص', 'يخلص', 'اهم', 'يهمك', 'تمكن', 'تطور'], covered: false },
+                    { id: 'r1_3', title: 'تنسيق جدول الحضور الأسبوعي', desc: 'مرن تماماً: الاتفاق على 5 أيام أو 4 أيام أو تحديد أيام بالأسبوع', keywords: ['وتيره', 'جدول', 'ايام', 'يوم', 'اسبوع', 'اسبوعيا', 'دوام', 'دوامات', 'مدرسه', 'مدرسي', 'اجازه', '5', '4', '3', 'خمس', 'اربع', 'سبت', 'احد', 'اثنين', 'ثلاثاء', 'اربعاء', 'خميس', 'جمعه', 'مواعيد'], covered: false },
+                    { id: 'r1_4', title: 'سياسة استهلاك الـ 12 حصة شهرياً والخصم', desc: 'توضيح إلزامية 12 حصة بالشهر أو فكرة خصم فرق الحصص المتبقية', keywords: ['12', '١٢', 'اثنا عشر', 'اثناعشر', 'اثني عشر', 'خصم', 'يخصم', 'يتخصم', 'شهر', 'شهريا', 'فرق', '11', '١١', '10', '١٠', 'محضر', 'حضر', 'رصيد', 'استهلاك'], covered: false },
+                    { id: 'r1_5', title: 'سياسة المعلمين (شرق آسيا وأوروبا واستهلاك الحصص)', desc: 'توضيح ميزة شرق آسيا (حصة بحصة، صبر، تفاعل، مخارج واضحة) مقابل أوروبا (3 لـ 5 حصص)', keywords: ['شرق اسيا', 'اسيا', 'اوروبا', 'جنسيات', 'حصه بحصه', '3 ل 5', '3 حصص', '5 حصص', 'صبر', 'مخارج', 'لهجه', 'تفاعليه'], covered: false },
+                    { id: 'r1_6', title: 'التحضير والواجب ومراجعة الحصة 8', desc: 'ذكر المعاينة والتحضير، أو حل الواجب، أو حصة المراجعة 8', keywords: ['تحضير', 'حضر', 'معاينه', 'واجب', 'هوم وورك', 'تطبيق', 'نثبت', 'مراجعه', 'حصه 8', 'حصه تمانيه', 'تثبيت'], covered: false },
+                    { id: 'r1_7', title: 'سياسة إلغاء وتعديل موعد الحصة', desc: 'توضيح إمكانية إلغاء الحصة قبل موعدها (بساعة ونص أو ساعتين) وحفظ الرصيد', keywords: ['ساعه', 'ساعتين', 'ونص', 'ونصف', 'ربع', 'الغاء', 'تلغي', 'يلغي', 'اعتذار', 'تاجيل', 'ظرف', 'طوارئ', 'طارئ', 'موعد'], covered: false }
+                ]
+            },
+            r2: {
+                title: "Round 2: بعد الحصة الأولى (After First Class)",
+                items: [
+                    { id: 'r2_1', title: 'استطلاع رأي الحصة الأولى وكسر الخجل', desc: 'الاطمئنان على تفاعل الطفل مع المعلمة وكسر حاجز الخجل والرهبة', keywords: ['اول حصه', 'الحصه الاولي', 'انطباع', 'تفاعل', 'خجل', 'مرتاح', 'مبسوط', 'شجعتها', 'كسر', 'طمني', 'طمنيني'], covered: false },
+                    { id: 'r2_2', title: 'فحص مناسبة المستوى اللغوي والمعلمة', desc: 'التأكد من أن مستوى الدرس ليس صعباً جداً ولا سهلاً جداً وملاءمة الشرح', keywords: ['مستوي', 'المستوي', 'مناسب', 'صعب', 'سهل', 'قدراته', 'استيعاب', 'شرح المعلمه', 'اسلوب المعلمه'], covered: false },
+                    { id: 'r2_3', title: 'تأكيد حل الواجب والتحضير للحصة القادمة', desc: 'التأكد من حل الواجب على التطبيق وتفعيل التحضير قبل الدرس التالي', keywords: ['واجب', 'الواجب', 'حل', 'حلت', 'تحضير', 'معاينه', 'التطبيق'], covered: false },
+                    { id: 'r2_4', title: 'توضيح هيكل المنهج (18 وحدة × 8 حصص)', desc: 'توضيح أن المستوى يشمل 18 وحدة وكل وحدة تتكون من 8 حصص دراسية', keywords: ['18', 'وحده', 'وحدات', '8 حصص', 'تمان حصص', 'مستوي', 'وحدات المنهج'], covered: false },
+                    { id: 'r2_5', title: 'مراعاة استثناء EOS (عدم ذكر الاختبار)', desc: 'إذا كان الحساب EOS عدم ذكر اختبار الوحدة والتركيز على التقييم المستمر', keywords: ['eos', 'تقييم مستمر', 'محادثه', 'تفاعلي', 'مستمر'], covered: false }
+                ]
+            },
+            r3: {
+                title: "Round 3: نهاية الوحدة الأولى (الحصة رقم 8)",
+                items: [
+                    { id: 'r3_1', title: 'التهنئة بإتمام أول 8 حصص متتالية', desc: 'الاحتفال بإنهاء أول محطة دراسية كاملة بالوتيرة المطلوبة', keywords: ['مبروك', 'نبارك', 'خلص', 'خلصت', '8 حصص', 'الوحده الاولي', 'تمان حصص', 'محطه', 'انجاز'], covered: false },
+                    { id: 'r3_2', title: 'إرشاد ولي الأمر لمسار فتح الاختبار بالتطبيق (CEJ)', desc: 'حسابي ➔ مركز التقييم ➔ النسخة الكلاسيكية ➔ اختبار الوحدة الأولى', keywords: ['حسابي', 'مركز التقييم', 'تقييم', 'الكلاسيكيه', 'اختبار', 'امتحان', 'التطبيق'], covered: false },
+                    { id: 'r3_3', title: 'طمأنة ولي الأمر (التقييم ليس رسوب ونجاح)', desc: 'توضيح أن الاختبار تقييم مرحلي تفاعلي لقياس التمكن وتعزيز نقاط القوة', keywords: ['مش امتحان', 'مش رسوب', 'قياس', 'تفاعلي', 'نقاط قوه', 'تطمن', 'تطمني'], covered: false },
+                    { id: 'r3_4', title: 'الحفاظ على الوتيرة للدخول في الوحدة 2', desc: 'التأكيد على استمرار نفس جدول الـ 5 أيام للدخول في الوحدة القادمة فوراً', keywords: ['الوحده التانيه', 'الوحده الثانيه', 'مستمرين', 'نفس الوتيره', 'نفس الجدول', 'الاسبوع الجاي'], covered: false }
+                ]
+            },
+            r4: {
+                title: "Round 4: التحول البيعي والتجديد (بعد الوحدة 2 / 16 حصة)",
+                items: [
+                    { id: 'r4_1', title: 'مقارنة الحصة 1 بالحصة 16 وإقرار التطور', desc: 'إثبات نتائج الـ 16 حصة وانتزاع موافقة ولي الأمر على طلاقة الطفل', keywords: ['16 حصه', 'الوحده التانيه', 'فرق كبير', 'تطور', 'طلاقه', 'شايفين الفرق', 'لاحظت', 'مقارنه بالبدايه'], covered: false },
+                    { id: 'r4_2', title: 'طرح جسر المبيعات ومنع فجوة الانقطاع (Gap)', desc: 'توضيح خطورة توقف الحصص المفاجئ وأهمية تأمين الاستمرارية المبكرة', keywords: ['انقطاع', 'فجوه', 'learning gap', 'يوقف', 'ينسي', 'تأمين', 'استمراريه', 'المسار التعليمي'], covered: false },
+                    { id: 'r4_3', title: 'تقديم عرض التجديد بخصم الولاء المسبق', desc: 'إبراز خصم التجديد (35%-40%) وتثبيت سعر الحصة المنخفض', keywords: ['تجديد', 'باقه جديده', 'خصم ولاء', 'عرض خاص', 'سعر الحصة', 'تثبيت السعر', 'early bird'], covered: false },
+                    { id: 'r4_4', title: 'معالجة اعتراض "لسه باقي حصص بالرصيد"', desc: 'توضيح أن الحصص تضاف فوق الرصيد وتمدد الصلاحية فوراً', keywords: ['باقي حصص', 'لسه فيه رصيد', 'بتتضاف', 'تمديد الصلاحيه', 'فوق الرصيد', 'ما بتضيع'], covered: false },
+                    { id: 'r4_5', title: 'تسهيلات التقسيط المعتمدة (تمارا / تابي)', desc: 'طرح خيارات التقسيط بدون فوائد لتسهيل الرسوم شهرياً وإغلاق التجديد', keywords: ['تمارا', 'تابي', 'تقسيط', 'بدون فوائد', 'شهريا', 'تسهيل', 'تسهيلات'], covered: false }
+                ]
+            }
+        };
+
+        function showTab(targetId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-tab-btn, .btn-nav-home').forEach(btn => btn.classList.remove('active'));
+            if (targetId === 'view-home') {
+                const homeBtn = document.getElementById('nav-btn-home');
+                if (homeBtn) homeBtn.classList.add('active');
+            } else {
+                const roundCode = targetId.replace('view-', '');
+                const activeBtn = document.getElementById('nav-btn-' + roundCode);
+                if (activeBtn) activeBtn.classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderChecklist(rKey) {
+            const container = document.getElementById('items-box-' + rKey);
+            if (!container) return;
+            const data = allRounds[rKey];
+            container.innerHTML = '';
+
+            let countCovered = 0;
+            data.items.forEach((item, idx) => {
+                if (item.covered) countCovered++;
+                const div = document.createElement('div');
+                div.className = 'track-item ' + (item.covered ? 'covered' : '');
+                div.onclick = () => {
+                    item.covered = !item.covered;
+                    renderChecklist(rKey);
+                };
+
+                div.innerHTML = `
+                    <span style="font-size:1.05rem;">${item.covered ? '✅' : '⏳'}</span>
+                    <div class="track-item-content">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            const badge = document.getElementById('badge-' + rKey);
+            if (badge) {
+                badge.innerText = `${countCovered} / ${data.items.length} مكتمل`;
+                if (countCovered === data.items.length) {
+                    badge.style.background = '#dcfce7';
+                    badge.style.color = '#15803d';
+                } else {
+                    badge.style.background = '#eff6ff';
+                    badge.style.color = '#1e40af';
+                }
+            }
+        }
+
+        function resetRound(rKey) {
+            allRounds[rKey].items.forEach(i => i.covered = false);
+            renderChecklist(rKey);
+            const box = document.getElementById('transcript-' + rKey);
+            if (box) box.innerText = 'تمت إعادة الضبط بنجاح...';
+        }
+
+        function normArabic(txt) {
+            return txt
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/ئ/g, 'ي')
+                .replace(/ؤ/g, 'و')
+                .replace(/[ً-ْ]/g, '')
+                .toLowerCase();
+        }
+
+        let activeRec = null;
+        let activeKey = null;
+
+        function toggleMic(rKey) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert('عذراً، المتصفح لا يدعم التعرف الصوتي. يرجى استخدام Google Chrome أو Edge.');
+                return;
+            }
+
+            if (activeRec && activeKey === rKey) {
+                activeRec.stop();
+                stopMicUI(rKey);
+                activeRec = null;
+                activeKey = null;
+                return;
+            }
+
+            if (activeRec) {
+                activeRec.stop();
+                if (activeKey) stopMicUI(activeKey);
+            }
+
+            activeKey = rKey;
+            activeRec = new SpeechRecognition();
+            activeRec.continuous = true;
+            activeRec.interimResults = true;
+            activeRec.lang = 'ar-SA';
+
+            activeRec.onstart = () => {
+                document.getElementById('pulse-' + rKey).classList.add('active');
+                document.getElementById('status-' + rKey).innerText = 'المساعد يستمع الآن... تحدث بحرية';
+                document.getElementById('mic-btn-' + rKey).classList.add('recording');
+            };
+
+            activeRec.onresult = (event) => {
+                let heard = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    heard += event.results[i][0].transcript;
+                }
+                const box = document.getElementById('transcript-' + rKey);
+                if (box) {
+                    box.innerHTML = `<span class="heard">${heard}</span>`;
+                    box.scrollTop = box.scrollHeight;
+                }
+                evaluateSpeech(rKey, normArabic(heard));
+            };
+
+            activeRec.onerror = () => stopMicUI(rKey);
+            activeRec.onend = () => stopMicUI(rKey);
+
+            try { activeRec.start(); } catch(e){}
+        }
+
+        function stopMicUI(rKey) {
+            const pulse = document.getElementById('pulse-' + rKey);
+            const status = document.getElementById('status-' + rKey);
+            const btn = document.getElementById('mic-btn-' + rKey);
+            if (pulse) pulse.classList.remove('active');
+            if (status) status.innerText = 'المساعد الصوتي متوقف';
+            if (btn) btn.classList.remove('recording');
+        }
+
+        function evaluateSpeech(rKey, normText) {
+            const data = allRounds[rKey];
+            let changed = false;
+
+            data.items.forEach(item => {
+                if (!item.covered) {
+                    const match = item.keywords.some(k => normText.includes(normArabic(k)));
+                    if (match) {
+                        item.covered = true;
+                        changed = true;
+                    }
+                }
+            });
+
+            if (changed) renderChecklist(rKey);
+        }
+
+        let reportCopyCache = "";
+
+        function showEvalModal(rKey) {
+            const data = allRounds[rKey];
+            const modal = document.getElementById('evalModalBackdrop');
+            document.getElementById('modal-round-title').innerText = `تقييم المكالمة: ${data.title}`;
+
+            const total = data.items.length;
+            const covered = data.items.filter(i => i.covered);
+            const missed = data.items.filter(i => !i.covered);
+            const percent = Math.round((covered.length / total) * 100);
+
+            let styleClass = "good";
+            let grade = "أداء ممتاز ومكتمل ⭐⭐⭐";
+            if (percent < 55) {
+                styleClass = "low";
+                grade = "أداء يحتاج إلى استكمال محاور رئيسية ⚠️";
+            } else if (percent < 85) {
+                styleClass = "med";
+                grade = "أداء جيد جداً مع نقاط بسيطة متبقية 👍";
+            }
+
+            let html = `
+                <div class="score-pill-banner ${styleClass}">
+                    <div>
+                        <div style="font-size:0.85rem; font-weight:700;">نسبة تغطية محاور المكالمة:</div>
+                        <div class="score-number">${percent}%</div>
+                        <div style="font-size:0.88rem; font-weight:800; margin-top:2px;">${grade}</div>
+                    </div>
+                    <div style="text-align:left; font-size:0.85rem;">
+                        <div>المحاور المكتملة: <strong>${covered.length} من ${total}</strong></div>
+                        <div>المحاور المتبقية: <strong>${missed.length}</strong></div>
+                    </div>
+                </div>
+
+                <div style="font-size:0.95rem; font-weight:900; color:#15803d; margin:1rem 0 0.5rem;">
+                    ✅ النقاط التي تمت تغطيتها بنجاح (${covered.length}):
+                </div>
+            `;
+
+            if (covered.length > 0) {
+                covered.forEach(item => {
+                    html += `<div class="eval-bullet success"><span>✔</span> <div><strong>${item.title}:</strong> تم توضيح الفكرة لولي الأمر.</div></div>`;
+                });
+            } else {
+                html += `<div style="font-size:0.85rem; color:#64748b;">لم يتم استيفاء نقاط بعد (يمكنك تفعيلها بالنقر المباشر على بنود القائمة).</div>`;
+            }
+
+            html += `
+                <div style="font-size:0.95rem; font-weight:900; color:#b91c1c; margin:1.2rem 0 0.5rem;">
+                    ⏳ النقاط المنسية أو المتبقية (${missed.length}):
+                </div>
+            `;
+
+            if (missed.length > 0) {
+                missed.forEach(item => {
+                    html += `<div class="eval-bullet missed"><span>✖</span> <div><strong>${item.title}:</strong> ${item.desc}</div></div>`;
+                });
+            } else {
+                html += `<div class="eval-bullet success"><span>🎉</span> <div>رائع! تم استيفاء جميع النقاط بنجاح دون أي سهو.</div></div>`;
+            }
+
+            html += `
+                <div style="font-size:0.95rem; font-weight:900; color:#1e40af; margin:1.2rem 0 0.5rem;">
+                    💡 توصيات المتابعة للسياق الحالي:
+                </div>
+            `;
+
+            if (rKey === 'r1') {
+                html += `
+                    <div class="eval-bullet advice">📌 إرسال رسالة الواتساب بالرقم وصورة سياسة الـ 12 حصة وموعد الحصة وتأكيد تميز معلمات شرق آسيا بالتأسيس.</div>
+                    <div class="eval-bullet advice">📌 تذكير ولي الأمر بالمعاينة والتحضير قبل موعد الدرس الأول بـ 5 دقائق.</div>
+                `;
+            } else if (rKey === 'r2') {
+                html += `
+                    <div class="eval-bullet advice">📌 الاطمئنان على حل الواجب الأول وتنسيق تثبيت المعلمة المفضلة أو تبديلها فوراً حسب رغبة الأسرة.</div>
+                `;
+            } else if (rKey === 'r3') {
+                html += `
+                    <div class="eval-bullet advice">📌 توجيه ولي الأمر لاختبار CEJ من خلال مسار (حسابي ➔ مركز التقييم ➔ الكلاسيكية).</div>
+                `;
+            } else if (rKey === 'r4') {
+                html += `
+                    <div class="eval-bullet advice">📌 إرسال رابط التجديد بعرض خصم الولاء المسبق مع تفعيل خيار تمارا أو تابي لتأمين المقعد.</div>
+                `;
+            }
+
+            document.getElementById('modal-body-content').innerHTML = html;
+            modal.classList.add('open');
+
+            const coveredList = covered.map(function(i) { return '• ' + i.title; }).join('\n');
+            const missedList = missed.map(function(i) { return '• ' + i.title; }).join('\n');
+            reportCopyCache = 'تقرير تقييم المكالمة: ' + data.title + '\nالنسبة: ' + percent + '% (' + grade + ')\nالمكتمل (' + covered.length + '/' + total + '):\n' + coveredList + '\n\nالمتبقي (' + missed.length + '):\n' + missedList;
+        }
+
+        function closeEvalModal() {
+            document.getElementById('evalModalBackdrop').classList.remove('open');
+        }
+
+        function copyReportText() {
+            if (!reportCopyCache) return;
+            navigator.clipboard.writeText(reportCopyCache).then(() => {
+                alert('تم نسخ تقرير التقييم بنجاح!');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderChecklist('r1');
+            renderChecklist('r2');
+            renderChecklist('r3');
+            renderChecklist('r4');
+        });
+    </script>
+</body>
+</html>
