@@ -577,127 +577,124 @@
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .expired-grid {
+        /* 3-Phase Organized Layout */
+        .expired-phases-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.1rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            align-items: start;
         }
-        @media (max-width: 900px) {
-            .expired-grid { grid-template-columns: 1fr; }
+        @media (max-width: 1120px) {
+            .expired-phases-grid { grid-template-columns: 1fr; }
         }
 
-        .expired-stage-card {
+        .expired-phase-card {
             background: #ffffff;
             border: 1px solid var(--gray-200);
-            border-top: 4px solid var(--teal);
+            border-top: 5px solid var(--teal);
             border-radius: var(--radius-md);
-            padding: 1.1rem 1.2rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+            padding: 1.1rem;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
+            gap: 0.75rem;
         }
+        .expired-phase-card.phase-1 { border-top-color: #0d9488; }
+        .expired-phase-card.phase-2 { border-top-color: #0284c7; }
+        .expired-phase-card.phase-3 { border-top-color: #ea580c; }
 
-        .expired-stage-card.stage-slate { border-top-color: #475569; }
-        .expired-stage-card.stage-teal { border-top-color: #0d9488; }
-        .expired-stage-card.stage-blue { border-top-color: #0284c7; }
-        .expired-stage-card.stage-amber { border-top-color: #d97706; }
-        .expired-stage-card.stage-indigo { border-top-color: #4f46e5; }
-        .expired-stage-card.stage-green { border-top-color: #16a34a; }
-        .expired-stage-card.stage-rose { border-top-color: #e11d48; }
-
-        .expired-stage-card.full-span {
-            grid-column: 1 / -1;
-        }
-
-        .expired-stage-header {
+        .expired-phase-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 0.45rem;
+            gap: 8px;
+            padding-bottom: 0.6rem;
             border-bottom: 1px solid var(--gray-100);
         }
 
-        .expired-stage-title {
-            font-size: 0.98rem;
-            font-weight: 900;
-            color: var(--dark-nav);
+        .expired-phase-title-wrap {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
         }
 
-        .expired-stage-num {
+        .expired-phase-num {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            font-size: 0.8rem;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 8px;
+            font-size: 0.85rem;
             font-weight: 900;
             color: #ffffff;
-            background: var(--dark-nav);
         }
-        .stage-slate .expired-stage-num { background: #475569; }
-        .stage-teal .expired-stage-num { background: #0d9488; }
-        .stage-blue .expired-stage-num { background: #0284c7; }
-        .stage-amber .expired-stage-num { background: #d97706; }
-        .stage-indigo .expired-stage-num { background: #4f46e5; }
-        .stage-green .expired-stage-num { background: #16a34a; }
-        .stage-rose .expired-stage-num { background: #e11d48; }
+        .phase-1 .expired-phase-num { background: #0d9488; }
+        .phase-2 .expired-phase-num { background: #0284c7; }
+        .phase-3 .expired-phase-num { background: #ea580c; }
 
-        .expired-stage-count {
+        .expired-phase-title {
+            font-size: 0.96rem;
+            font-weight: 900;
+            color: var(--dark-nav);
+            line-height: 1.3;
+        }
+        .expired-phase-subtitle {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gray-600);
+        }
+
+        .expired-phase-count {
             font-size: 0.76rem;
             font-weight: 800;
             color: var(--gray-600);
             background: var(--gray-100);
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
+            white-space: nowrap;
         }
-        .expired-stage-count.done {
+        .expired-phase-count.done {
             background: var(--green-bg);
             color: var(--green);
+            border: 1px solid var(--green-border);
         }
 
         .expired-items-list {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.6rem;
         }
 
-        .expired-stage-card.full-span .expired-items-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.65rem;
+        /* Accordion Checklist Item */
+        .expired-item-wrapper {
+            border: 1px solid var(--gray-200);
+            background: #f8fafc;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.2s ease;
         }
-        @media (max-width: 700px) {
-            .expired-stage-card.full-span .expired-items-list {
-                grid-template-columns: 1fr;
-            }
+        .expired-item-wrapper:hover {
+            border-color: #cbd5e1;
+        }
+        .expired-item-wrapper.checked {
+            background: var(--green-bg);
+            border-color: var(--green-border);
+            box-shadow: 0 2px 6px rgba(21, 128, 61, 0.08);
         }
 
-        .expired-check-item {
+        .expired-item-row {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 10px 12px;
-            border: 1px solid var(--gray-200);
-            background: #f8fafc;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: all 0.18s ease;
-            user-select: none;
-        }
-        .expired-check-item:hover {
-            border-color: #94a3b8;
-            background: #f1f5f9;
+            padding: 10px 11px;
         }
 
-        .expired-checkbox {
-            width: 22px;
-            height: 22px;
-            min-width: 22px;
+        .expired-checkbox-btn {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
             border-radius: 6px;
             border: 2px solid #cbd5e1;
             background: #ffffff;
@@ -707,32 +704,87 @@
             font-size: 0.85rem;
             font-weight: 900;
             color: transparent;
+            cursor: pointer;
             transition: all 0.18s ease;
         }
-
-        .expired-item-text {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--dark-blue);
-            line-height: 1.45;
-            transition: all 0.18s ease;
+        .expired-checkbox-btn:hover {
+            border-color: #16a34a;
         }
-
-        /* Checked State */
-        .expired-check-item.checked {
-            background: var(--green-bg);
-            border-color: var(--green-border);
-            box-shadow: 0 1px 3px rgba(21, 128, 61, 0.08);
-        }
-        .expired-check-item.checked .expired-checkbox {
+        .expired-item-wrapper.checked .expired-checkbox-btn {
             background: #16a34a;
             border-color: #16a34a;
             color: #ffffff;
         }
-        .expired-check-item.checked .expired-item-text {
+
+        .expired-item-trigger {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .expired-item-text {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            line-height: 1.4;
+            transition: color 0.18s ease;
+        }
+        .expired-item-wrapper.checked .expired-item-text {
             color: var(--green);
-            text-decoration: line-through;
-            text-decoration-color: rgba(21, 128, 61, 0.45);
+        }
+
+        .expired-toggle-pill {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid var(--gray-200);
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .expired-item-wrapper.open .expired-toggle-pill {
+            background: var(--dark-nav);
+            color: #ffffff;
+            border-color: var(--dark-nav);
+        }
+
+        /* Smooth Script Collapse Box */
+        .expired-script-drawer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease, padding 0.28s ease, border-top-color 0.2s ease;
+            background: #ffffff;
+            border-top: 1px solid transparent;
+            padding: 0 12px;
+        }
+        .expired-item-wrapper.open .expired-script-drawer {
+            max-height: 220px;
+            padding: 10px 12px;
+            border-top-color: var(--gray-200);
+        }
+        .expired-item-wrapper.checked.open .expired-script-drawer {
+            background: #f7fee7;
+            border-top-color: #bbf7d0;
+        }
+
+        .expired-script-label {
+            font-size: 0.71rem;
+            font-weight: 800;
+            color: #0284c7;
+            margin-bottom: 3px;
+            display: block;
+        }
+        .expired-script-text {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.6;
         }
 
         /* ================= POPUP MODAL EVALUATION ================= */
@@ -934,7 +986,7 @@
                     </div>
 
                     <div class="expired-toolbar-actions">
-                        <span class="expired-counter-badge" id="expired-counter">0 / 21 نقطة مكتملة</span>
+                        <span class="expired-counter-badge" id="expired-counter">0 / 15 نقطة مكتملة</span>
                         <button class="btn-expired-reset" onclick="resetExpiredChecklist()">
                             <span>🔄</span> <span>إعادة ضبط (Reset)</span>
                         </button>
@@ -945,7 +997,7 @@
                 </div>
             </div>
 
-            <div class="expired-grid" id="expired-stages-container">
+            <div class="expired-phases-grid" id="expired-stages-container">
                 <!-- Populated dynamically via JS -->
             </div>
         </section>
@@ -1322,90 +1374,138 @@
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        /* ================= EXPIRED CLIENTS CHECKLIST DATA ================= */
+        /* ================= EXPIRED CLIENTS 3-PHASE CHECKLIST DATA ================= */
         const expiredStages = [
             {
-                id: 'exp_s1',
+                id: 'exp_p1',
                 num: 1,
-                title: 'قبل المكالمة (Pre-Call)',
-                tone: 'stage-slate',
-                fullSpan: false,
+                title: 'التجهيز والافتتاح',
+                subtitle: 'Pre-Call & Opening',
+                tone: 'phase-1',
                 items: [
-                    { id: 'ex1', text: 'آخر مستوى (Level / CEFR)', checked: false },
-                    { id: 'ex2', text: 'معدل التحدث (Speaking Rate)', checked: false },
-                    { id: 'ex3', text: 'نقاط القوة والاحتياج + أي ملاحظات سابقة', checked: false }
+                    {
+                        id: 'ex1',
+                        text: 'آخر مستوى وصله الطالب (CEFR)',
+                        script: '"راجعت ملف [اسم الطالب] وشفت إنه وصل لمستوى [X] وكان ماشي كويس جداً في الأساسيات."',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex2',
+                        text: 'تجهيز الخطط التعليمية اللي هتعرضها على العميل',
+                        script: '(قبل المكالمة: جهز خطة CEFR المناسبة لمستواه وهدفه عشان تعرضها عليه مباشرة في جزء الدعم الأكاديمي).',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex3',
+                        text: 'مراجعة الملاحظات أو الشكاوى السابقة',
+                        script: '(قبل المكالمة: اتأكد من أي ملاحظات سابقة على السيستم عشان تسبق بيها وتطمن العميل).',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex4',
+                        text: 'الدخول بصفة قسم الدعم الأكاديمي / المتابعة',
+                        script: '"السلام عليكم يا (أبو/أم [اسم الطالب])، معاك [اسمك] من قسم الدعم الأكاديمي والمتابعة في منصة 51Talk."',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex5',
+                        text: 'الاطمئنان على تجربة الطالب ومستواه بعد التوقف',
+                        script: '"حبيت أتطمن على [اسم الطالب] ومستواه حالياً بعد الفترة اللي وقفنا فيها، وهل لسه بيمارس الإنجليزي؟"',
+                        checked: false,
+                        open: false
+                    }
                 ]
             },
             {
-                id: 'exp_s2',
+                id: 'exp_p2',
                 num: 2,
-                title: 'الافتتاح وكسر الحاجز',
-                tone: 'stage-teal',
-                fullSpan: false,
+                title: 'الاستكشاف والحل',
+                subtitle: 'Discovery & Handling',
+                tone: 'phase-2',
                 items: [
-                    { id: 'ex4', text: 'تقديم النفس: قسم الدعم الأكاديمي / المتابعة', checked: false },
-                    { id: 'ex5', text: 'استئذان سريع (دقيقتين)', checked: false },
-                    { id: 'ex6', text: 'الهدف: الاطمئنان على مستوى الطالب بعد التوقف', checked: false }
+                    {
+                        id: 'ex6',
+                        text: 'تقييم ولي الأمر للتجربة السابقة',
+                        script: '"من خلال تجربتكم السابقة معانا، إيه أكتر حاجة عجبتكم، وهل في أي حاجة كنتوا حابين تتحسن؟"',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex7',
+                        text: 'تحديد هدف ولي الأمر الحالي للطالب',
+                        script: '"إيه الهدف الأساسي اللي حابين [اسم الطالب] يوصله في الإنجليزي الفترة الجاية (تحدث، مدرسة، تأسيس)؟"',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex8',
+                        text: 'مشاركة تقرير المستوى وربطه بالهدف',
+                        script: '"بناءً على آخر مستوى وصله في التقرير، هو محتاج يركز على [نقطة الاحتياج] عشان يوصل لهدفكم بأسرع وقت."',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex9',
+                        text: 'معرفة سبب التوقف الفعلي',
+                        script: '"إيه السبب الرئيسي اللي خلاكم توقفوا الفترة اللي فاتت؟"',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex10',
+                        text: 'عرض الحلول المباشرة (متابعة شخصية + معلمين + منهج جديد)',
+                        script: '"أنا هكون معاك بشكل شخصي ومباشر أتابع مستواه خطوة بخطوة، وهرشحله معلمين مناسبين لطبيعته، وكمان هيستفيد من تحديثات المنهج الجديد."',
+                        checked: false,
+                        open: false
+                    }
                 ]
             },
             {
-                id: 'exp_s3',
+                id: 'exp_p3',
                 num: 3,
-                title: 'الاستكشاف والتقرير',
-                tone: 'stage-blue',
-                fullSpan: false,
+                title: 'النقل والعرض والإغلاق',
+                subtitle: 'Transition, Pitch & Closing',
+                tone: 'phase-3',
                 items: [
-                    { id: 'ex7', text: 'تقييم التجربة السابقة (تمام أم مشكلة؟)', checked: false },
-                    { id: 'ex8', text: 'مستوى الطالب الحالي وممارسته للغة', checked: false },
-                    { id: 'ex9', text: 'تحديد هدف ولي الأمر حالياً', checked: false },
-                    { id: 'ex10', text: 'مشاركة التقرير (المستوى + التحدث) وربطه بالهدف', checked: false }
-                ]
-            },
-            {
-                id: 'exp_s4',
-                num: 4,
-                title: 'سبب التوقف والحل الفوري',
-                tone: 'stage-amber',
-                fullSpan: false,
-                items: [
-                    { id: 'ex11', text: 'سبب التوقف الفعلي؟', checked: false },
-                    { id: 'ex12', text: 'لا تحويل للإدارة — حل فوري في المكالمة', checked: false },
-                    { id: 'ex13', text: 'تأكيد: أنا المسؤول عن متابعتك', checked: false },
-                    { id: 'ex14', text: 'ترشيح وتثبيت معلمين مناسبين + المنهج الجديد', checked: false }
-                ]
-            },
-            {
-                id: 'exp_s5',
-                num: 5,
-                title: 'الانتقال للسيلز (Transition)',
-                tone: 'stage-indigo',
-                fullSpan: false,
-                items: [
-                    { id: 'ex15', text: 'هل حد بلغك بالدعم المتاح على ملف الطالب؟', checked: false },
-                    { id: 'ex16', text: '(لو لا / مش فاكر) ← عرض الدعم فوراً للوصول للهدف', checked: false }
-                ]
-            },
-            {
-                id: 'exp_s6',
-                num: 6,
-                title: 'عرض الدعم (الأكاديمي أولاً)',
-                tone: 'stage-green',
-                fullSpan: false,
-                items: [
-                    { id: 'ex17', text: 'أولاً الأكاديمي: خطة مخصصة (CEFR Study Plan)', checked: false },
-                    { id: 'ex18', text: 'فتح مكتبة التعلم (Learning Library) مجاناً', checked: false },
-                    { id: 'ex19', text: 'ثانياً المادي: السعر/العرض (بعد اقتناعه بالأكاديمي فقط)', checked: false }
-                ]
-            },
-            {
-                id: 'exp_s7',
-                num: 7,
-                title: 'الإغلاق ومنع التسويف',
-                tone: 'stage-rose',
-                fullSpan: true,
-                items: [
-                    { id: 'ex20', text: 'إغلاق الاتفاق في نفس المكالمة (الدعم لفترة محدودة)', checked: false },
-                    { id: 'ex21', text: 'ممنوع "فكر ورد عليا" — عند الضرورة: تحديد ميعاد (يوم وساعة)', checked: false }
+                    {
+                        id: 'ex11',
+                        text: 'النقل السلس: السؤال عن الدعم المتاح على ملف الطالب',
+                        script: '"في دعم أكاديمي ومادي استثنائي نزل على ملف [اسم الطالب].. هل في حد من الفريق تواصل معاك ووضحهولك قبل كده؟"',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex12',
+                        text: 'عرض الدعم الأكاديمي أولاً: خطة CEFR + مكتبة التعلم المجانية',
+                        script: '"قبل ما نتكلم في أي تفاصيل مادية، المنصة مجهزة لـ [اسم الطالب] خطة تعليمية مخصصة (CEFR Study Plan) + فتح مكتبة التعلم على التطبيق مجاناً كدعم إضافي."',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex13',
+                        text: 'عرض الدعم المادي والتكلفة (بعد استيعاب القيمة)',
+                        script: '"وده كمان معاه دعم مادي خاص على الباقة بيخلي سعر الحصة أقل بكتير عشان نقدر نبدأ في الخطة فوراً."',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex14',
+                        text: 'الإغلاق الفوري وتأكيد محدودية الدعم',
+                        script: '"الدعم ده متاح حالياً على الملف لفترة محدودة.. تحب نفعّله النهاردة ونثبت أول حصة عشان نبدأ على طول؟"',
+                        checked: false,
+                        open: false
+                    },
+                    {
+                        id: 'ex15',
+                        text: 'في حالة التأجيل: تحديد ميعاد متابعة واضح (يوم وساعة)',
+                        script: '"تمام جداً، عشان الحق أحجزلك الدعم قبل ما يخلص، مناسب أكلمك بكره الساعة [X] نأكد التفعيل؟"',
+                        checked: false,
+                        open: false
+                    }
                 ]
             }
         ];
@@ -1425,16 +1525,19 @@
                 checkedItems += stageChecked;
 
                 const card = document.createElement('div');
-                card.className = `expired-stage-card ${stage.tone}${stage.fullSpan ? ' full-span' : ''}`;
+                card.className = `expired-phase-card ${stage.tone}`;
 
                 const header = document.createElement('div');
-                header.className = 'expired-stage-header';
+                header.className = 'expired-phase-header';
                 header.innerHTML = `
-                    <div class="expired-stage-title">
-                        <span class="expired-stage-num">${stage.num}</span>
-                        <span>${stage.title}</span>
+                    <div class="expired-phase-title-wrap">
+                        <span class="expired-phase-num">${stage.num}</span>
+                        <div>
+                            <div class="expired-phase-title">${stage.title}</div>
+                            <div class="expired-phase-subtitle">${stage.subtitle}</div>
+                        </div>
                     </div>
-                    <span class="expired-stage-count${stageChecked === stageTotal ? ' done' : ''}">
+                    <span class="expired-phase-count${stageChecked === stageTotal ? ' done' : ''}">
                         ${stageChecked} / ${stageTotal}
                     </span>
                 `;
@@ -1443,17 +1546,47 @@
                 list.className = 'expired-items-list';
 
                 stage.items.forEach(item => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = `expired-item-wrapper${item.checked ? ' checked' : ''}${item.open ? ' open' : ''}`;
+
                     const row = document.createElement('div');
-                    row.className = `expired-check-item${item.checked ? ' checked' : ''}`;
-                    row.onclick = () => {
+                    row.className = 'expired-item-row';
+
+                    const checkBtn = document.createElement('button');
+                    checkBtn.type = 'button';
+                    checkBtn.className = 'expired-checkbox-btn';
+                    checkBtn.setAttribute('aria-label', 'تعليم كمكتمل');
+                    checkBtn.innerText = '✔';
+                    checkBtn.onclick = (e) => {
+                        e.stopPropagation();
                         item.checked = !item.checked;
                         renderExpiredChecklist();
                     };
-                    row.innerHTML = `
-                        <div class="expired-checkbox">✔</div>
+
+                    const trigger = document.createElement('div');
+                    trigger.className = 'expired-item-trigger';
+                    trigger.onclick = () => {
+                        item.open = !item.open;
+                        renderExpiredChecklist();
+                    };
+                    trigger.innerHTML = `
                         <div class="expired-item-text">${item.text}</div>
+                        <span class="expired-toggle-pill">${item.open ? 'إخفاء ▴' : 'مثال ▾'}</span>
                     `;
-                    list.appendChild(row);
+
+                    row.appendChild(checkBtn);
+                    row.appendChild(trigger);
+
+                    const drawer = document.createElement('div');
+                    drawer.className = 'expired-script-drawer';
+                    drawer.innerHTML = `
+                        <span class="expired-script-label">💬 مثال مختصر:</span>
+                        <div class="expired-script-text">${item.script}</div>
+                    `;
+
+                    wrapper.appendChild(row);
+                    wrapper.appendChild(drawer);
+                    list.appendChild(wrapper);
                 });
 
                 card.appendChild(header);
@@ -1482,6 +1615,7 @@
             expiredStages.forEach(stage => {
                 stage.items.forEach(item => {
                     item.checked = false;
+                    item.open = false;
                 });
             });
             renderExpiredChecklist();
